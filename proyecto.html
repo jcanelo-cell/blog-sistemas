@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Sistemas - Jaime Daniel Canel Oliva</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a12;
+            color: #00ff66;
+            background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%;
+        }
+        header {
+            background-color: #020205;
+            color: #00ff66;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #7b1fa2;
+            box-shadow: 0 0 15px rgba(123, 31, 162, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+        header h1 { margin: 0; font-size: 1.4rem; letter-spacing: 2px; }
+        nav a { color: #b39ddb; text-decoration: none; margin-left: 15px; font-weight: bold; transition: all 0.3s; cursor: pointer; }
+        nav a:hover { color: #00ff66; text-shadow: 0 0 8px #00ff66; }
+        
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(10, 10, 18, 0.85), rgba(10, 10, 18, 0.85)), 
+                        url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200') no-repeat center center/cover;
+            color: #00ff66;
+            text-align: center;
+            padding: 8rem 2rem;
+            border-bottom: 1px dashed #7b1fa2;
+            transition: all 0.5s ease;
+        }
+        
+        /* Título Principal Celeste Neón */
+        .hero h2 { 
+            font-size: 3rem; 
+            margin-bottom: 5px; 
+            letter-spacing: 4px; 
+            color: #00e5ff !important;
+            text-shadow: 0 0 12px #00e5ff, 0 0 30px rgba(0, 229, 255, 0.8);
+        }
+        
+        .system-log-sub {
+            font-size: 1.6rem;
+            letter-spacing: 5px;
+            color: #00ff66;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        .hero p { font-size: 1.3rem; color: #a2a2d0; }
+        
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; display: none; opacity: 0; transition: opacity 0.5s ease-in-out; }
+        .show-content { display: block !important; opacity: 1 !important; }
+        .seccion-titulo, .post-title a { color: #bc42f5 !important; text-decoration: none; cursor: pointer; transition: all 0.3s; text-shadow: 0 0 8px rgba(188, 66, 245, 0.6); }
+        .post-title a:hover { color: #00ff66 !important; text-shadow: 0 0 10px #00ff66; }
+        
+        .temas-wrapper { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 1.5rem; }
+        .grid-cuatro-temas { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+        .fila-centrada { display: flex; justify-content: center; width: 100%; }
+        .card { background: #0f0f1e; border: 1px solid #7b1fa2; border-radius: 4px; overflow: hidden; box-shadow: 0 0 10px rgba(123, 31, 162, 0.2); transition: all 0.3s ease-in-out; }
+        .card:hover { transform: translateY(-5px); border-color: #00ff66; box-shadow: 0 0 15px rgba(0, 255, 102, 0.4); }
+        .card-centrada { width: 100%; max-width: 570px; }
+        .card-img { width: 100%; height: 180px; background-color: #05050a; background-size: cover; background-position: center; filter: grayscale(60%) contrast(120%) sepia(20%) hue-rotate(85deg); border-bottom: 1px solid #7b1fa2; }
+        
+        #img1 { background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500'); }
+        #img2 { background-image: url('https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=500'); }
+        #img3 { background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500'); }
+        #img4 { background-image: url('https://images.unsplash.com/photo-1544256718-3bcf237f3974?w=500'); }
+        #img5 { background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500'); }
+        .card-body { padding: 1.5rem; }
+        .card-body p { color: #8fa0b5; font-size: 0.95rem; }
+        
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(2, 2, 5, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
+        .modal-content { background-color: #05050a; border: 2px solid #bc42f5; padding: 2.5rem; border-radius: 8px; width: 90%; max-width: 650px; max-height: 80vh; overflow-y: auto; box-shadow: 0 0 30px rgba(188, 66, 245, 0.4); position: relative; color: #00ff66; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.2rem; color: #bc42f5; cursor: pointer; transition: color 0.2s; font-weight: bold; }
+        .close-btn:hover { color: #ff0055; text-shadow: 0 0 8px #ff0055; }
+        .modal-content h3 { color: #bc42f5; margin-top: 0; font-size: 1.5rem; border-bottom: 1px dashed #bc42f5; padding-bottom: 10px; }
+        .puntos-rubrica { color: #00ffff; font-weight: bold; margin-top: 20px; margin-bottom: 5px; text-transform: uppercase; font-size: 0.85rem; }
+        .modal-content p { margin-top: 0; margin-bottom: 15px; font-size: 0.95rem; text-align: justify; color: #c4d4e0; }
+        
+        @media (max-width: 768px) { 
+            .grid-cuatro-temas { grid-template-columns: 1fr; } 
+            .card-centrada { max-width: 100%; }
+            .hero h2 { font-size: 2.0rem; }
+            .system-log-sub { font-size: 1.2rem; }
+        }
+        footer { background-color: #020205; color: #555577; text-align: center; padding: 1.5rem; margin-top: 4rem; font-size: 0.85rem; border-top: 1px solid #7b1fa2; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Portal de Sistemas</h1>
+        <nav>
+            <a onclick="hideTemas()">Inicio</a>
+            <a onclick="showTemas()" style="color: #00ff66; text-shadow: 0 0 10px #00ff66;">Ver Temas</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="mainHero">
+        <h2>INGENIERÍA EN SISTEMAS</h2>
+        <div class="system-log-sub">SYSTEM_LOG</div>
+        <p>Terminal activa del desarrollador: <strong>Jaime Daniel Canel Oliva</strong></p>
+        <p style="color: #7b1fa2; font-size: 0.9rem; margin-top: 2rem;">
+            Selecciona Ver Temas en el menú superior para desplegar los módulos
+        </p>
+    </section>
+
+    <main class="container" id="temasContainer">
+        <h2 class="seccion-titulo">Módulos Cargados Exitosamente</h2>
+        <hr style="border: 0; border-top: 1px solid #7b1fa2; margin-bottom: 2rem;">
+
+        <div class="temas-wrapper">
+            <div class="grid-cuatro-temas">
+                <!-- Tema 1 -->
+                <article class="card">
+                    <div class="card-img" id="img1"></div>
+                    <div class="card-body">
+                        <h3 class="post-title"><a onclick="openModal('modal1')">Tema 1: Arquitectura y Lógica de Sistemas</a></h3>
+                        <p>Ejecutar módulo para ver la explicación detallada, aplicaciones prácticas y reflexiones de hardware.</p>
+                    </div>
+                </article>
+
+                <!-- Tema 2 -->
+                <article class="card">
+                    <div class="card-img" id="img2"></div>
+                    <div class="card-body">
+                        <h3 class="post-title"><a onclick="openModal('modal2')">Tema 2: Introducción a Redes y Conectividad</a></h3>
+                        <p>Ejecutar módulo para ver los protocolos de comunicación y la topología requerida de este nodo.</p>
+                    </div>
+                </article>
+
+                <!-- Tema 3 -->
+                <article class="card">
+                    <div class="card-img" id="img3"></div>
+                    <div class="card-body">
+                        <h3 class="post-title"><a onclick="openModal('modal3')">Tema 3: Seguridad Informática Básica</a></h3>
+                        <p>Ejecutar módulo para desplegar los pilares de la criptografía y las directrices de ciberseguridad.</p>
+                    </div>
+                </article>
+
+                <!-- Tema 4 -->
+                <article class="card">
+                    <div class="card-img" id="img4"></div>
+                    <div class="card-body">
+                        <h3 class="post-title"><a onclick="openModal('modal4')">Tema 4: Estructuras de Datos y Algoritmos</a></h3>
+                        <p>Ejecutar módulo para analizar la optimización de código, gestión de memoria y notación Big O.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="fila-centrada">
+                <!-- Tema 5 -->
+                <article class="card card-centrada">
+                    <div class="card-img" id="img5"></div>
+                    <div class="card-body">
+                        <h3 class="post-title"><a onclick="openModal('modal5')">Tema 5: Modelado de Bases de Datos</a></h3>
+                        <p>Ejecutar módulo para abrir el esquema de bases de datos, normalización relacional y SQL.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modales limpios de símbolos -->
+    <div id="modal1" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal1')">Cerrar</span><h3>Información de Sistema // Arquitectura y Lógica de Sistemas</h3><div class="puntos-rubrica">Título del tema:</div><p>Tema 1: Arquitectura y Lógica de Sistemas</p><div class="puntos-rubrica">Explicación clara del concepto:</div><p>La arquitectura de sistemas define la estructura, componentes y comportamiento operativo de una computadora. Se fundamenta en la lógica binaria y el álgebra de Boole.</p><div class="puntos-rubrica">Ejemplo práctico o aplicación:</div><p>La construcción de una Unidad Aritmético Lógica (ALU) dentro de un microprocesador comercial (como Intel o AMD).</p><div class="puntos-rubrica">Reflexión personal: ¿Por qué se eligió el tema?</div><p>Elegimos este tema porque representa el cimiento absoluto de la informática y el hardware.</p><div class="puntos-rubrica">Reflexión personal: ¿Dónde se aplica?</div><p>Se aplica en el diseño de chips de silicio, desarrollo de hardware embebido, robótica y teléfonos móviles.</p></div></div>
+    
+    <div id="modal2" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal2')">Cerrar</span><h3>Información de Sistema // Introducción a Redes y Conectividad</h3><div class="puntos-rubrica">Título del tema:</div><p>Tema 2: Introducción a Redes y Conectividad</p><div class="puntos-rubrica">Explicación clara del concepto:</div><p>Sistemas de dispositivos interconectados por medios físicos o inalámbricos que intercambian información mediante protocolos estandarizados (como TCP/IP).</p><div class="puntos-rubrica">Ejemplo práctico o aplicación:</div><p>La configuración de una red local corporativa donde computadoras comparten recursos bajo una topología en estrella gobernada por un Router.</p><div class="puntos-rubrica">Reflexión personal: ¿Por qué se eligió el tema?</div><p>Se eligió debido al impacto crítico que tiene la comunicación global. Ninguna computadora trabaja de forma aislada hoy en día.</p><div class="puntos-rubrica">Reflexión personal: ¿Dónde se aplica?</div><p>En la gestión de infraestructuras empresariales, telecomunicaciones móviles (5G) y en la nube informática.</p></div></div>
+    
+    <div id="modal3" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal3')">Cerrar</span><h3>Información de Sistema // Seguridad Informática Básica</h3><div class="puntos-rubrica">Título del tema:</div><p>Tema 3: Seguridad Informática Básica</p><div class="puntos-rubrica">Explicación clara del concepto:</div><p>Disciplina encargada de proteger la integridad, confidenteialidad y disponibilidad de la información frente a accesos no autorizados y malware.</p><div class="puntos-rubrica">Ejemplo práctico o aplicación:</div><p>La implementación de sistemas de Autenticación de Dos Factores (2FA) y cifrado de extremo a extremo en aplicaciones de banca móvil.</p><div class="puntos-rubrica">Reflexión personal: ¿Por qué se eligió el tema?</div><p>Ante el aumento exponencial de ciberataques a nivel mundial, la protección de datos es una necesidad vital.</p><div class="puntos-rubrica">Reflexión personal: ¿Dónde se aplica?</div><p>En pasarelas de pago electrónico, auditorías de servidores web, firewalls corporativos y cifrado de comunicaciones.</p></div></div>
+    
+    <div id="modal4" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal4')">Cerrar</span><h3>Información de Sistema // Estructuras de Datos y Algoritmos</h3><div class="puntos-rubrica">Título del tema:</div><p>Tema 4: Estructuras de Datos y Algoritmos</p><div class="puntos-rubrica">Explicación clara del concepto:</div><p>Formas organizadas de almacenar información en memoria y el conjunto de pasos lógicos diseñados para resolver problemas optimizando el tiempo de ejecución.</p><div class="puntos-rubrica">Ejemplo práctico o aplicación:</div><p>El uso de algoritmos de grafos eficientes para calcular la ruta de viaje más rápida en tiempo real dentro de Google Maps o Waze.</p><div class="puntos-rubrica">Reflexión personal: ¿Por qué se eligió el tema?</div><p>Es el pilar que diferencia a un programador básico de un verdadero ingeniero de software capaz de crear sistemas de alto rendimiento.</p><div class="puntos-rubrica">Reflexión personal: ¿Dónde se aplica?</div><p>En motores de videojuegos, motores de búsqueda web, sistemas operativos e inteligencia artificial.</p></div></div>
+    
+    <div id="modal5" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal5')">Cerrar</span><h3>Información de Sistema // Modelado de Bases de Datos</h3><div class="puntos-rubrica">Título del tema:</div><p>Tema 5: Modelado de Bases de Datos</p><div class="puntos-rubrica">Explicación clara del concepto:</div><p>Proceso de diseñar esquemas lógicos y estructuras relacionales para almacenar datos masivos garantizando su consistencia y evitando la redundancia.</p><div class="puntos-rubrica">Ejemplo práctico o aplicación:</div><p>El diseño de tablas vinculadas (usuarios, películas, logs) para organizar el catálogo de contenido de una plataforma como Netflix mediante SQL.</p><div class="puntos-rubrica">Reflexión personal: ¿Por qué se eligió el tema?</div><p>Los datos mueven al mundo digital. Sin una base estructurada correctamente, cualquier aplicación colapsaría por la desorganización.</p><div class="puntos-rubrica">Reflexión personal: ¿Dónde se aplica?</div><p>En inventarios comerciales, expedientes médicos hospitalarios, registros financieros bancarios y redes sociales.</p></div></div>
+
+    <footer>
+        <p>Backend // &copy; 2026 - Compilado por Jaime Daniel Canel Oliva // Acceso concedido.</p>
+    </footer>
+
+    <script>
+        function showTemas() {
+            var container = document.getElementById('temasContainer');
+            container.classList.add('show-content');
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+        function hideTemas() {
+            var container = document.getElementById('temasContainer');
+            container.classList.remove('show-content');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function openModal(modalId) { document.getElementById(modalId).style.display = "flex"; }
+        function closeModal(modalId) { document.getElementById(modalId).style.display = "none"; }
+        window.onclick = function(event) { if (event.target.classList.contains('modal')) { event.target.style.display = "none"; } }
+    </script>
+</body>
+</html>
